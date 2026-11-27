@@ -77,6 +77,7 @@ export async function request<T>(
     if (error instanceof DOMException && error.name === 'AbortError') {
       throw new ApiError(0, 'El servidor tardó demasiado en responder. Intenta de nuevo.')
     }
+    console.error('[api] falló la petición a', path, error)
     throw new ApiError(0, 'No se pudo conectar con el servidor. Revisa tu conexión.')
   } finally {
     clearTimeout(timeoutId)
